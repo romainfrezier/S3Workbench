@@ -12,9 +12,9 @@ ENV VITE_BASE_PATH=$VITE_BASE_PATH
 
 RUN npm run build
 
-FROM mirror.gcr.io/library/nginx:1.30.6-alpine@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951
+FROM mirror.gcr.io/library/nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 
-# CVE-2026-92392: the pinned base still contains curl 8.22.
+# CVE-2026-92392: retain the minimum fixed curl version.
 RUN apk add --no-cache --upgrade 'curl>=8.23.0'
 
 COPY --from=build /site/dist-server/nginx.conf /etc/nginx/conf.d/default.conf
